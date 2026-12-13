@@ -124,7 +124,7 @@ export function AgentShowcase() {
       <div
         role="tablist"
         aria-label="Example processes"
-        className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-2 sm:mx-0 sm:px-0 lg:col-span-5 lg:flex-col lg:overflow-visible lg:pb-0"
+        className="-mx-5 flex gap-2 overflow-x-auto px-5 pt-1 pb-2 sm:mx-0 sm:px-1 lg:col-span-5 lg:flex-col lg:overflow-visible lg:p-0"
       >
         {SCENARIOS.map((s, i) => {
           const selected = i === active;
@@ -142,26 +142,24 @@ export function AgentShowcase() {
               tabIndex={selected ? 0 : -1}
               onClick={() => select(i)}
               onKeyDown={(e) => onKeyDown(e, i)}
-              className={`group flex shrink-0 cursor-pointer items-start gap-4 rounded-2xl border p-4 text-left transition-colors lg:p-5 ${
+              className={`group flex shrink-0 cursor-pointer items-start gap-4 rounded-2xl border bg-white p-4 text-left transition-[border-color,box-shadow] lg:p-5 ${
                 selected
-                  ? "border-azure/40 bg-azure/[0.08]"
-                  : "border-white/[0.07] bg-white/[0.02] hover:bg-white/[0.05]"
+                  ? "border-[#cbbcff] shadow-[0_0_0_4px_rgba(124,92,255,0.14),0_12px_28px_-16px_rgba(98,70,234,0.45)]"
+                  : "border-line hover:border-[#d6d4e0]"
               }`}
             >
               <span
                 className={`grid size-10 shrink-0 place-items-center rounded-xl ${
                   selected
-                    ? "bg-gradient-to-br from-azure to-aqua text-night"
-                    : "bg-white/[0.06] text-mute"
+                    ? "bg-gradient-to-br from-violet to-lilac text-night"
+                    : "bg-subtle text-mute"
                 }`}
               >
                 <s.Icon className="size-5" />
               </span>
               <span className="min-w-0">
                 <span className="block text-sm text-mute">{s.team}</span>
-                <span className="block font-semibold whitespace-nowrap text-white">
-                  {s.process}
-                </span>
+                <span className="block font-semibold whitespace-nowrap text-ink">{s.process}</span>
                 <span className="mt-1 hidden text-sm leading-relaxed text-mute lg:block">
                   {s.summary}
                 </span>
@@ -232,13 +230,13 @@ function RunCard({ scenario, onReplay }: { scenario: Scenario; onReplay: () => v
 
   return (
     <div ref={ref} className="card flex h-full flex-col overflow-hidden">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.07] px-5 py-4 sm:px-6">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-4 sm:px-6">
         <div className="flex items-center gap-3">
-          <span className="grid size-10 place-items-center rounded-xl bg-gradient-to-br from-azure to-aqua">
+          <span className="grid size-10 place-items-center rounded-xl bg-gradient-to-br from-violet to-lilac">
             <Bot className="size-5 text-night" />
           </span>
           <div>
-            <p className="font-semibold text-white">{scenario.process} agent</p>
+            <p className="font-semibold text-ink">{scenario.process} agent</p>
             <p className="text-sm text-mute">{scenario.team}</p>
           </div>
         </div>
@@ -252,9 +250,9 @@ function RunCard({ scenario, onReplay }: { scenario: Scenario; onReplay: () => v
             {done} of {total} steps
           </span>
         </div>
-        <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/[0.07]">
+        <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#ececf2]">
           <div
-            className="h-full rounded-full bg-gradient-to-r from-azure to-aqua transition-[width] duration-700 ease-out"
+            className="h-full rounded-full bg-gradient-to-r from-violet to-lilac transition-[width] duration-700 ease-out"
             style={{ width: `${(done / total) * 100}%` }}
           />
         </div>
@@ -267,7 +265,7 @@ function RunCard({ scenario, onReplay }: { scenario: Scenario; onReplay: () => v
             <li
               key={step.text}
               className={`flex gap-3 rounded-xl px-2 py-2.5 transition-colors sm:px-3 ${
-                state === "active" ? "bg-white/[0.04]" : ""
+                state === "active" ? "bg-subtle" : ""
               }`}
             >
               <StepIcon state={state} approval={Boolean(step.approver)} />
@@ -284,12 +282,12 @@ function RunCard({ scenario, onReplay }: { scenario: Scenario; onReplay: () => v
                 </p>
                 {step.approver && (
                   <p
-                    className={`mt-1.5 inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[0.8125rem] font-medium transition-opacity duration-300 ${
+                    className={`mt-1.5 inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[0.8125rem] font-medium transition-opacity duration-300 ${
                       state === "pending" ? "opacity-0" : "opacity-100"
                     } ${
                       state === "done"
-                        ? "bg-aqua/10 text-aqua"
-                        : "bg-amber/15 text-amber"
+                        ? "border-[#bbf0d6] bg-[#ecfdf5] text-success"
+                        : "border-[#f3dfb8] bg-[#fff6e6] text-amber-ink"
                     }`}
                     aria-hidden={state === "pending"}
                   >
@@ -304,11 +302,11 @@ function RunCard({ scenario, onReplay }: { scenario: Scenario; onReplay: () => v
         })}
       </ol>
 
-      <div className="flex min-h-[5.5rem] flex-wrap items-center justify-between gap-4 border-t border-white/[0.07] bg-white/[0.02] px-5 py-4 sm:px-6">
+      <div className="flex min-h-[5.5rem] flex-wrap items-center justify-between gap-4 border-t border-line bg-subtle px-5 py-4 sm:px-6">
         <p aria-live="polite" className="max-w-md text-[0.9375rem] leading-snug text-mute">
           {finished ? (
             <>
-              <span className="font-semibold text-white">Result: </span>
+              <span className="font-semibold text-ink">Result: </span>
               {scenario.outcome}
             </>
           ) : (
@@ -316,11 +314,7 @@ function RunCard({ scenario, onReplay }: { scenario: Scenario; onReplay: () => v
           )}
         </p>
         {finished && (
-          <button
-            type="button"
-            onClick={onReplay}
-            className="btn btn-ghost !px-4 !py-2 text-sm"
-          >
+          <button type="button" onClick={onReplay} className="btn btn-ghost !px-4 !py-2 text-sm">
             <RotateCcw className="size-4" />
             Replay
           </button>
@@ -332,9 +326,9 @@ function RunCard({ scenario, onReplay }: { scenario: Scenario; onReplay: () => v
 
 function StatusPill({ state }: { state: "running" | "waiting" | "done" }) {
   const styles = {
-    running: { label: "Running", cls: "border-azure/30 bg-azure/10 text-[#9fbcff]", dot: "bg-azure" },
-    waiting: { label: "Needs approval", cls: "border-amber/30 bg-amber/10 text-amber", dot: "bg-amber" },
-    done: { label: "Completed", cls: "border-aqua/30 bg-aqua/10 text-aqua", dot: "bg-aqua" },
+    running: { label: "Running", cls: "border-[#d9ceff] bg-[#f3efff] text-violet-ink", dot: "bg-violet" },
+    waiting: { label: "Needs approval", cls: "border-[#f3dfb8] bg-[#fff6e6] text-amber-ink", dot: "bg-amber" },
+    done: { label: "Completed", cls: "border-[#bbf0d6] bg-[#ecfdf5] text-success", dot: "bg-emerald" },
   }[state];
   return (
     <span className={`chip ${styles.cls}`}>
@@ -357,19 +351,19 @@ function StepIcon({
   approval: boolean;
 }) {
   if (state === "done") {
-    return <CircleCheck aria-hidden className="mt-px size-5 shrink-0 text-aqua" />;
+    return <CircleCheck aria-hidden className="mt-px size-5 shrink-0 text-success" />;
   }
   if (state === "active") {
     return approval ? (
-      <Hourglass aria-hidden className="mt-px size-5 shrink-0 text-amber" />
+      <Hourglass aria-hidden className="mt-px size-5 shrink-0 text-amber-ink" />
     ) : (
-      <LoaderCircle aria-hidden className="mt-px size-5 shrink-0 animate-spin text-azure" />
+      <LoaderCircle aria-hidden className="mt-px size-5 shrink-0 animate-spin text-violet-ink" />
     );
   }
   return (
     <span
       aria-hidden
-      className="mt-[3px] ml-[2px] size-4 shrink-0 rounded-full border-[1.5px] border-white/20"
+      className="mt-[3px] ml-[2px] size-4 shrink-0 rounded-full border-[1.5px] border-[#d6d4e0]"
     />
   );
 }

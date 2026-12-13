@@ -10,7 +10,7 @@ export function SiteHeader() {
   const close = () => setOpen(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/[0.06] bg-night/75 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-line bg-white/80 backdrop-blur-xl">
       <div className="wrap flex h-[4.25rem] items-center justify-between gap-6">
         <a href="#top" aria-label="OTC home" onClick={close}>
           <Logo />
@@ -20,7 +20,7 @@ export function SiteHeader() {
           <ul className="flex items-center gap-8 text-[0.9375rem] text-mute">
             {NAV_LINKS.map((link) => (
               <li key={link.href}>
-                <a href={link.href} className="transition-colors hover:text-white">
+                <a href={link.href} className="transition-colors hover:text-ink">
                   {link.label}
                 </a>
               </li>
@@ -34,7 +34,7 @@ export function SiteHeader() {
           </a>
           <button
             type="button"
-            className="grid size-10 place-items-center rounded-full border border-white/10 text-ink md:hidden"
+            className="grid size-10 place-items-center rounded-full border border-line bg-white text-ink md:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             onClick={() => setOpen((v) => !v)}
@@ -46,19 +46,11 @@ export function SiteHeader() {
       </div>
 
       {open && (
-        <nav
-          id="mobile-nav"
-          aria-label="Mobile"
-          className="border-t border-white/[0.06] md:hidden"
-        >
+        <nav id="mobile-nav" aria-label="Mobile" className="border-t border-line bg-white md:hidden">
           <ul className="wrap flex flex-col py-3">
             {NAV_LINKS.map((link) => (
               <li key={link.href}>
-                <a
-                  href={link.href}
-                  onClick={close}
-                  className="block py-3 text-lg text-ink"
-                >
+                <a href={link.href} onClick={close} className="block py-3 text-lg text-ink">
                   {link.label}
                 </a>
               </li>

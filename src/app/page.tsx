@@ -167,7 +167,11 @@ export default function Home() {
           <div aria-hidden className="bg-grid pointer-events-none absolute inset-0 -z-10" />
           <div
             aria-hidden
-            className="pointer-events-none absolute -top-48 left-1/2 -z-10 h-[40rem] w-[64rem] -translate-x-1/2 rounded-full bg-azure/[0.14] blur-[130px]"
+            className="pointer-events-none absolute -top-48 left-1/2 -z-10 h-[40rem] w-[64rem] -translate-x-1/2 rounded-full bg-violet/[0.08] blur-[130px]"
+          />
+          <div
+            aria-hidden
+            className="pointer-events-none absolute top-40 -right-40 -z-10 h-[30rem] w-[30rem] rounded-full bg-lilac/[0.1] blur-[120px]"
           />
           <div className="wrap grid items-center gap-16 pt-14 pb-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] lg:gap-12 lg:pt-24 lg:pb-28">
             <div>
@@ -197,13 +201,13 @@ export default function Home() {
           <h2 id="why-title" className="sr-only">
             Why OTC
           </h2>
-          <div className="card grid divide-y divide-white/[0.07] md:grid-cols-3 md:divide-x md:divide-y-0">
+          <div className="card grid divide-y divide-line md:grid-cols-3 md:divide-x md:divide-y-0">
             {why.map(({ title, text, Icon }) => (
               <div key={title} className="p-6 sm:p-8">
-                <span className="grid size-11 place-items-center rounded-xl border border-white/10 bg-white/[0.04]">
-                  <Icon className="size-5 text-aqua" />
+                <span className="grid size-11 place-items-center rounded-xl border border-[#e2d9ff] bg-[#f3efff]">
+                  <Icon className="size-5 text-violet-ink" />
                 </span>
-                <h3 className="mt-5 text-lg font-semibold text-white">{title}</h3>
+                <h3 className="mt-5 text-lg font-semibold text-ink">{title}</h3>
                 <p className="mt-2 text-[0.9375rem] leading-relaxed text-mute">{text}</p>
               </div>
             ))}
@@ -222,7 +226,7 @@ export default function Home() {
             {services.map((s) => (
               <article key={s.title} className={`card flex flex-col p-6 sm:p-7 ${s.span}`}>
                 <KindTag kind={s.kind} />
-                <h3 className="mt-4 text-xl font-semibold tracking-[-0.01em] text-white">
+                <h3 className="mt-4 text-xl font-semibold tracking-[-0.01em] text-ink">
                   {s.title}
                 </h3>
                 <p className="mt-2 text-[0.9375rem] leading-relaxed text-mute">{s.text}</p>
@@ -235,7 +239,7 @@ export default function Home() {
             <article className="card grid gap-8 p-6 sm:p-7 md:col-span-2 lg:col-span-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:items-center lg:gap-12 lg:p-9">
               <div>
                 <KindTag kind="Consulting" />
-                <h3 className="mt-4 text-xl font-semibold tracking-[-0.01em] text-white lg:text-2xl">
+                <h3 className="mt-4 text-xl font-semibold tracking-[-0.01em] text-ink lg:text-2xl">
                   AWS consulting
                 </h3>
                 <p className="mt-2 max-w-lg text-[0.9375rem] leading-relaxed text-mute">
@@ -253,11 +257,11 @@ export default function Home() {
         <section
           id="agents"
           aria-labelledby="agents-title"
-          className="relative isolate border-y border-white/[0.06] bg-deep/70 py-24 lg:py-32"
+          className="relative isolate border-y border-line bg-subtle py-24 lg:py-32"
         >
           <div
             aria-hidden
-            className="pointer-events-none absolute top-1/3 right-0 -z-10 h-96 w-96 rounded-full bg-aqua/10 blur-[120px]"
+            className="pointer-events-none absolute top-1/3 right-0 -z-10 h-96 w-96 rounded-full bg-lilac/10 blur-[120px]"
           />
           <div className="wrap">
             <SectionIntro
@@ -281,17 +285,17 @@ export default function Home() {
           <ol className="relative mt-16 grid gap-12 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
             <span
               aria-hidden
-              className="absolute top-6 right-0 left-6 hidden h-px bg-gradient-to-r from-azure/60 via-aqua/40 to-transparent lg:block"
+              className="absolute top-6 right-0 left-6 hidden h-px bg-gradient-to-r from-violet/60 via-lilac/40 to-transparent lg:block"
             />
             {steps.map((s, i) => (
               <li key={s.title} className="relative">
-                <span className="relative grid size-12 place-items-center rounded-full border border-white/15 bg-night text-lg font-semibold text-white shadow-[0_0_0_8px_var(--color-night)]">
+                <span className="relative grid size-12 place-items-center rounded-full border border-[#ddd3ff] bg-white text-lg font-semibold text-violet-ink shadow-[0_0_0_8px_#fff,0_10px_24px_-12px_rgba(98,70,234,0.45)]">
                   {i + 1}
                 </span>
-                <h3 className="mt-6 text-xl font-semibold text-white">{s.title}</h3>
+                <h3 className="mt-6 text-xl font-semibold text-ink">{s.title}</h3>
                 <p className="mt-3 text-[0.9375rem] leading-relaxed text-mute">{s.text}</p>
                 <p className="mt-4 flex items-start gap-2 text-sm text-ink">
-                  <CircleCheck className="mt-0.5 size-4 shrink-0 text-aqua" />
+                  <CircleCheck className="mt-0.5 size-4 shrink-0 text-success" />
                   {s.output}
                 </p>
               </li>
@@ -303,11 +307,11 @@ export default function Home() {
         <section
           id="security"
           aria-labelledby="security-title"
-          className="relative isolate border-y border-white/[0.06] bg-deep/70 py-24 lg:py-32"
+          className="relative isolate border-y border-line bg-subtle py-24 lg:py-32"
         >
           <div
             aria-hidden
-            className="pointer-events-none absolute top-0 left-0 -z-10 h-96 w-96 rounded-full bg-azure/10 blur-[120px]"
+            className="pointer-events-none absolute top-0 left-0 -z-10 h-96 w-96 rounded-full bg-violet/10 blur-[120px]"
           />
           <div className="wrap grid gap-14 lg:grid-cols-12 lg:items-center lg:gap-12">
             <div className="lg:col-span-7">
@@ -325,11 +329,11 @@ export default function Home() {
               <ul className="mt-12 grid gap-x-8 gap-y-8 sm:grid-cols-2">
                 {guardrails.map(({ title, text, Icon }) => (
                   <li key={title} className="flex gap-4">
-                    <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/[0.04]">
-                      <Icon className="size-[1.125rem] text-aqua" />
+                    <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-line bg-white shadow-sm">
+                      <Icon className="size-[1.125rem] text-violet-ink" />
                     </span>
                     <div>
-                      <h3 className="font-semibold text-white">{title}</h3>
+                      <h3 className="font-semibold text-ink">{title}</h3>
                       <p className="mt-1 text-[0.9375rem] leading-relaxed text-mute">{text}</p>
                     </div>
                   </li>
@@ -345,31 +349,31 @@ export default function Home() {
 
         {/* Contact */}
         <section id="contact" aria-labelledby="contact-title" className="wrap py-24 lg:py-32">
-          <div className="relative isolate overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-br from-[#16265a] via-[#101a3a] to-[#0b2b3c] px-6 py-16 text-center sm:px-12 lg:py-24">
-            <div aria-hidden className="bg-grid absolute inset-0 -z-10" />
+          <div className="relative isolate overflow-hidden rounded-[2rem] on-brand bg-gradient-to-br from-[#4f35c9] via-[#6246ea] to-[#8b3ff0] px-6 py-16 text-center shadow-[0_30px_80px_-30px_rgba(98,70,234,0.7)] sm:px-12 lg:py-24">
+            <div aria-hidden className="bg-grid-invert absolute inset-0 -z-10" />
             <div
               aria-hidden
-              className="absolute -top-40 left-1/2 -z-10 h-80 w-[44rem] -translate-x-1/2 rounded-full bg-azure/30 blur-[110px]"
+              className="absolute -top-40 left-1/2 -z-10 h-80 w-[44rem] -translate-x-1/2 rounded-full bg-[#e879f9]/35 blur-[110px]"
             />
             <h2
               id="contact-title"
-              className="heading ink-gradient mx-auto max-w-3xl text-[clamp(2.1rem,4.6vw,3.6rem)]"
+              className="heading mx-auto max-w-3xl text-[clamp(2.1rem,4.6vw,3.6rem)] text-white"
             >
               Let’s find your first AI agent
             </h2>
-            <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-mute">
+            <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-[#f3f0ff]">
               Tell us about a process that slows your team down. We’ll show you
               what an agent could do and what it would take to build it.
             </p>
             <div className="mt-10 flex flex-wrap justify-center gap-3">
               <a
                 href={`mailto:${CONTACT_EMAIL}?subject=Consultation%20request`}
-                className="btn btn-primary"
+                className="btn btn-light"
               >
                 <Mail className="size-[1.125rem]" />
                 Book a consultation
               </a>
-              <a href={`mailto:${CONTACT_EMAIL}`} className="btn btn-ghost">
+              <a href={`mailto:${CONTACT_EMAIL}`} className="btn btn-outline-light">
                 {CONTACT_EMAIL}
               </a>
             </div>
@@ -377,7 +381,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="border-t border-white/[0.06]">
+      <footer className="border-t border-line bg-subtle">
         <div className="wrap grid gap-12 py-14 md:grid-cols-12">
           <div className="md:col-span-5">
             <Logo />
@@ -388,11 +392,11 @@ export default function Home() {
           </div>
           <nav aria-label="Footer" className="grid grid-cols-2 gap-8 sm:grid-cols-3 md:col-span-7">
             <div>
-              <h2 className="text-sm font-semibold text-white">Services</h2>
+              <h2 className="text-sm font-semibold text-ink">Services</h2>
               <ul className="mt-4 space-y-2.5 text-sm text-mute">
                 {[...services.map((s) => s.title), "AWS consulting"].map((t) => (
                   <li key={t}>
-                    <a href="#services" className="transition-colors hover:text-white">
+                    <a href="#services" className="transition-colors hover:text-ink">
                       {t}
                     </a>
                   </li>
@@ -400,11 +404,11 @@ export default function Home() {
               </ul>
             </div>
             <div>
-              <h2 className="text-sm font-semibold text-white">Company</h2>
+              <h2 className="text-sm font-semibold text-ink">Company</h2>
               <ul className="mt-4 space-y-2.5 text-sm text-mute">
                 {NAV_LINKS.map((l) => (
                   <li key={l.href}>
-                    <a href={l.href} className="transition-colors hover:text-white">
+                    <a href={l.href} className="transition-colors hover:text-ink">
                       {l.label}
                     </a>
                   </li>
@@ -412,15 +416,15 @@ export default function Home() {
               </ul>
             </div>
             <div>
-              <h2 className="text-sm font-semibold text-white">Contact</h2>
+              <h2 className="text-sm font-semibold text-ink">Contact</h2>
               <ul className="mt-4 space-y-2.5 text-sm text-mute">
                 <li>
-                  <a href={`mailto:${CONTACT_EMAIL}`} className="transition-colors hover:text-white">
+                  <a href={`mailto:${CONTACT_EMAIL}`} className="transition-colors hover:text-ink">
                     {CONTACT_EMAIL}
                   </a>
                 </li>
                 <li>
-                  <a href="#contact" className="transition-colors hover:text-white">
+                  <a href="#contact" className="transition-colors hover:text-ink">
                     Book a consultation
                   </a>
                 </li>
@@ -429,7 +433,7 @@ export default function Home() {
           </nav>
         </div>
         <div className="wrap">
-          <p className="border-t border-white/[0.06] py-6 text-sm text-faint">
+          <p className="border-t border-line py-6 text-sm text-faint">
             © 2026 OTC. All rights reserved.
           </p>
         </div>
@@ -451,38 +455,38 @@ function SectionIntro({ id, title, text }: { id: string; title: string; text: st
 
 function KindTag({ kind }: { kind: Service["kind"] }) {
   return kind === "Consulting" ? (
-    <span className="chip self-start border-azure/30 bg-azure/10 text-[#a9c2ff]">Consulting</span>
+    <span className="chip self-start border-[#d9ceff] bg-[#f3efff] text-violet-ink">Consulting</span>
   ) : (
-    <span className="chip self-start border-aqua/30 bg-aqua/10 text-aqua">Engineering</span>
+    <span className="chip self-start border-[#f3c6ee] bg-[#fdf0fb] text-[#a3168f]">Engineering</span>
   );
 }
 
 function AuditLog() {
   return (
     <div className="card overflow-hidden">
-      <div className="flex items-center justify-between gap-3 border-b border-white/[0.07] px-5 py-4 sm:px-6">
-        <p className="flex items-center gap-2.5 font-semibold text-white">
-          <ScrollText className="size-5 text-aqua" />
+      <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-4 sm:px-6">
+        <p className="flex items-center gap-2.5 font-semibold text-ink">
+          <ScrollText className="size-5 text-violet-ink" />
           Audit trail
         </p>
         <span className="chip text-mute">Invoice INV-20417</span>
       </div>
       <ol className="relative px-5 py-5 sm:px-6">
-        <span aria-hidden className="absolute top-8 bottom-8 left-[2.4rem] w-px bg-white/10 sm:left-[2.65rem]" />
+        <span aria-hidden className="absolute top-8 bottom-8 left-[2.4rem] w-px bg-line sm:left-[2.65rem]" />
         {audit.map((e) => (
           <li key={e.time} className="relative flex gap-4 py-2.5">
             <span
               className={`relative grid size-8 shrink-0 place-items-center rounded-full border ${
                 e.who === "person"
-                  ? "border-amber/40 bg-[#2a2433] text-amber"
-                  : "border-white/10 bg-panel text-[#9fbcff]"
+                  ? "border-[#f3dfb8] bg-[#fff6e6] text-amber-ink"
+                  : "border-[#e2d9ff] bg-[#f3efff] text-violet-ink"
               }`}
             >
               {e.who === "person" ? <UserCheck className="size-4" /> : <Bot className="size-4" />}
               <span className="sr-only">{e.who === "person" ? "Person:" : "Agent:"}</span>
             </span>
             <div className="min-w-0 pt-1">
-              <p className={`text-[0.9375rem] leading-snug ${e.who === "person" ? "text-amber" : "text-ink"}`}>
+              <p className={`text-[0.9375rem] leading-snug ${e.who === "person" ? "text-amber-ink" : "text-ink"}`}>
                 {e.text}
               </p>
               <p className="mt-0.5 text-[0.8125rem] text-faint tabular-nums">{e.time}</p>
@@ -490,8 +494,8 @@ function AuditLog() {
           </li>
         ))}
       </ol>
-      <p className="flex items-center gap-2 border-t border-white/[0.07] bg-white/[0.02] px-5 py-4 text-sm text-mute sm:px-6">
-        <Lock className="size-4 text-aqua" />
+      <p className="flex items-center gap-2 border-t border-line bg-subtle px-5 py-4 text-sm text-mute sm:px-6">
+        <Lock className="size-4 text-violet-ink" />
         Stored in your AWS account, kept for as long as you need.
       </p>
     </div>

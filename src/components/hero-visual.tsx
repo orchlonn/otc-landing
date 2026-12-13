@@ -47,6 +47,8 @@ function pathFor(n: Node) {
   return `M ${CX} ${CY} C ${(CX + n.x) / 2} ${CY}, ${n.x} ${(CY + n.y) / 2}, ${n.x} ${n.y}`;
 }
 
+const cardShadow = "shadow-[0_1px_2px_rgba(24,22,31,0.05),0_16px_36px_-14px_rgba(24,22,31,0.2)]";
+
 export function HeroVisual() {
   return (
     <div
@@ -54,10 +56,10 @@ export function HeroVisual() {
       aria-label="Diagram of an AI agent running inside your AWS account. It reads from email, chat and documents, updates your CRM, ERP and database, and asks a person to approve a refund."
       className="@container relative mx-auto w-full max-w-[560px]"
     >
-      {/* Ambient glow */}
+      {/* Soft color wash behind the diagram */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute top-1/2 left-1/2 size-[70%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-azure/25 blur-[90px]" />
-        <div className="absolute right-[5%] bottom-[10%] size-[40%] rounded-full bg-aqua/15 blur-[80px]" />
+        <div className="absolute top-1/2 left-1/2 size-[75%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet/15 blur-[90px]" />
+        <div className="absolute right-[2%] bottom-[8%] size-[42%] rounded-full bg-lilac/20 blur-[80px]" />
       </div>
 
       <div className="relative aspect-[560/520] w-full text-[max(9.5px,2.4cqw)]">
@@ -68,8 +70,8 @@ export function HeroVisual() {
         >
           <defs>
             <linearGradient id="hv-ring" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#5b8cff" />
-              <stop offset="1" stopColor="#33d6c0" />
+              <stop offset="0" stopColor="#7c5cff" />
+              <stop offset="1" stopColor="#c084fc" />
             </linearGradient>
             {/* User-space units: a bounding-box gradient vanishes on straight vertical lines. */}
             <linearGradient
@@ -80,8 +82,8 @@ export function HeroVisual() {
               x2="0"
               y2="470"
             >
-              <stop offset="0" stopColor="#8fb0ff" stopOpacity="0.45" />
-              <stop offset="1" stopColor="#5fe3d0" stopOpacity="0.35" />
+              <stop offset="0" stopColor="#9d86ff" stopOpacity="0.85" />
+              <stop offset="1" stopColor="#cf8dfc" stopOpacity="0.8" />
             </linearGradient>
           </defs>
 
@@ -92,8 +94,8 @@ export function HeroVisual() {
             width="532"
             height="438"
             rx="30"
-            fill="rgb(255 255 255 / 0.015)"
-            stroke="rgb(255 255 255 / 0.14)"
+            fill="rgb(255 255 255 / 0.55)"
+            stroke="#d6d4e0"
             strokeDasharray="5 7"
           />
 
@@ -104,11 +106,11 @@ export function HeroVisual() {
               d={pathFor(n)}
               fill="none"
               stroke="url(#hv-line)"
-              strokeWidth="1.3"
+              strokeWidth="1.5"
             />
           ))}
 
-          <circle cx={CX} cy={CY} r="96" fill="none" stroke="rgb(255 255 255 / 0.06)" />
+          <circle cx={CX} cy={CY} r="96" fill="none" stroke="#e8e6f0" />
           <g className="motion-only">
             <circle
               cx={CX}
@@ -116,7 +118,7 @@ export function HeroVisual() {
               r="74"
               fill="none"
               stroke="url(#hv-ring)"
-              strokeWidth="1.5"
+              strokeWidth="1.6"
               strokeDasharray="3 9"
               strokeLinecap="round"
             >
@@ -134,9 +136,11 @@ export function HeroVisual() {
               <circle
                 key={n.id}
                 r="5"
-                fill={n.flow === "in" ? "#8af7e8" : "#c3d4ff"}
+                fill={n.flow === "in" ? "#b45cf6" : "#6246ea"}
+                stroke="#ffffff"
+                strokeWidth="1.5"
                 style={{
-                  filter: `drop-shadow(0 0 8px ${n.flow === "in" ? "#33d6c0" : "#5b8cff"})`,
+                  filter: `drop-shadow(0 0 5px ${n.flow === "in" ? "rgb(192 132 252 / 0.85)" : "rgb(124 92 255 / 0.85)"})`,
                 }}
               >
                 <animateMotion
@@ -158,8 +162,8 @@ export function HeroVisual() {
           className="absolute -translate-y-1/2"
           style={{ left: `${(40 / W) * 100}%`, top: `${(60 / H) * 100}%` }}
         >
-          <span className="flex items-center gap-[0.45em] rounded-full border border-white/12 bg-night px-[0.8em] py-[0.35em] text-[0.92em] text-mute">
-            <Cloud className="size-[1.15em] text-amber" />
+          <span className="flex items-center gap-[0.45em] rounded-full border border-line bg-white px-[0.8em] py-[0.35em] text-[0.92em] font-medium text-mute shadow-sm">
+            <Cloud className="size-[1.15em] text-amber-ink" />
             Your AWS account
           </span>
         </div>
@@ -171,9 +175,11 @@ export function HeroVisual() {
             className="absolute -translate-x-1/2 -translate-y-1/2"
             style={pos(x, y)}
           >
-            <span className="flex items-center gap-[0.55em] rounded-full border border-white/12 bg-panel py-[0.42em] pr-[0.95em] pl-[0.45em] text-[1em] font-medium whitespace-nowrap text-ink shadow-[0_8px_24px_-12px_rgba(0,0,0,0.8)]">
-              <span className="grid size-[1.9em] place-items-center rounded-full bg-white/[0.07]">
-                <Icon className="size-[1.05em] text-[#9fbcff]" />
+            <span
+              className={`flex items-center gap-[0.55em] rounded-full border border-line bg-white py-[0.42em] pr-[0.95em] pl-[0.45em] text-[1em] font-medium whitespace-nowrap text-ink ${cardShadow}`}
+            >
+              <span className="grid size-[1.9em] place-items-center rounded-full bg-[#f3efff]">
+                <Icon className="size-[1.05em] text-violet-ink" />
               </span>
               {label}
             </span>
@@ -182,17 +188,15 @@ export function HeroVisual() {
 
         {/* The agent */}
         <div className="absolute -translate-x-1/2 -translate-y-1/2" style={pos(CX, CY)}>
-          <div className="flex w-[9.6em] flex-col items-center rounded-[1.6em] border border-white/15 bg-[#131e3d] px-[1em] pt-[1.1em] pb-[0.95em] shadow-[0_0_70px_-12px_rgba(91,140,255,0.75)]">
-            <span className="grid size-[3.3em] place-items-center rounded-[1em] bg-gradient-to-br from-azure to-aqua">
+          <div className="flex w-[9.6em] flex-col items-center rounded-[1.6em] border border-[#e2dcf5] bg-white px-[1em] pt-[1.1em] pb-[0.95em] shadow-[0_24px_60px_-20px_rgba(98,70,234,0.5)]">
+            <span className="grid size-[3.3em] place-items-center rounded-[1em] bg-gradient-to-br from-violet to-lilac">
               <Bot className="size-[1.8em] text-night" />
             </span>
-            <span className="mt-[0.6em] text-[1.08em] font-semibold text-white">
-              AI agent
-            </span>
-            <span className="mt-[0.2em] flex items-center gap-[0.4em] text-[0.88em] text-aqua">
+            <span className="mt-[0.6em] text-[1.08em] font-semibold text-ink">AI agent</span>
+            <span className="mt-[0.2em] flex items-center gap-[0.4em] text-[0.88em] font-medium text-success">
               <span className="relative flex size-[0.5em]">
-                <span className="absolute inline-flex size-full animate-ping rounded-full bg-aqua opacity-70" />
-                <span className="relative inline-flex size-full rounded-full bg-aqua" />
+                <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald opacity-70" />
+                <span className="relative inline-flex size-full rounded-full bg-emerald" />
               </span>
               Running
             </span>
@@ -201,34 +205,32 @@ export function HeroVisual() {
 
         {/* A finished task */}
         <div className="absolute top-[1%] right-[-2%] w-[19em] @max-[400px]:hidden">
-          <div className="flex items-start gap-[0.7em] rounded-[1em] border border-white/12 bg-[#152042]/95 p-[0.85em] shadow-[0_18px_40px_-16px_rgba(0,0,0,0.9)] backdrop-blur">
-            <CircleCheck className="mt-[0.05em] size-[1.35em] shrink-0 text-aqua" />
+          <div
+            className={`flex items-start gap-[0.7em] rounded-[1em] border border-line bg-white p-[0.85em] ${cardShadow}`}
+          >
+            <CircleCheck className="mt-[0.05em] size-[1.35em] shrink-0 text-success" />
             <span className="leading-[1.3]">
-              <span className="block text-[0.98em] font-medium text-white">
+              <span className="block text-[0.98em] font-medium text-ink">
                 Invoice matched to PO-8812
               </span>
-              <span className="block text-[0.85em] text-mute">
-                Finance agent, just now
-              </span>
+              <span className="block text-[0.85em] text-mute">Finance agent, just now</span>
             </span>
           </div>
         </div>
 
         {/* A person stays in control */}
         <div className="absolute bottom-[-3%] left-[-3%] w-[17.5em] @max-[400px]:hidden">
-          <div className="rounded-[1em] border border-amber/30 bg-[#1d1f33]/95 p-[0.9em] shadow-[0_18px_40px_-16px_rgba(0,0,0,0.9)] backdrop-blur">
-            <span className="flex items-center gap-[0.5em] text-[0.88em] font-medium text-amber">
+          <div className={`rounded-[1em] border border-[#f3dfb8] bg-white p-[0.9em] ${cardShadow}`}>
+            <span className="flex items-center gap-[0.5em] text-[0.88em] font-semibold text-amber-ink">
               <span className="size-[0.5em] rounded-full bg-amber" />
               Approval needed
             </span>
-            <span className="mt-[0.35em] block text-[0.98em] leading-[1.3] text-white">
+            <span className="mt-[0.35em] block text-[0.98em] leading-[1.3] text-ink">
               Refund of $640 on order #58213
             </span>
             <span className="mt-[0.7em] flex gap-[0.5em] text-[0.85em] font-semibold">
-              <span className="rounded-full bg-amber px-[0.9em] py-[0.3em] text-night">
-                Approve
-              </span>
-              <span className="rounded-full border border-white/15 px-[0.9em] py-[0.3em] text-ink">
+              <span className="rounded-full bg-amber px-[0.9em] py-[0.3em] text-night">Approve</span>
+              <span className="rounded-full border border-line px-[0.9em] py-[0.3em] text-ink">
                 Review
               </span>
             </span>
