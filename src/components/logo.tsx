@@ -12,9 +12,10 @@ export function Logo({ className = "" }: { className?: string }) {
             <stop offset="1" stopColor="#33d6c0" />
           </linearGradient>
         </defs>
-        <rect width="32" height="32" rx="9" fill={`url(#${id})`} />
-        <circle cx="15" cy="17" r="6.5" fill="none" stroke="#071022" strokeWidth="2.6" />
-        <circle cx="22.6" cy="9.4" r="2.6" fill="#071022" />
+        {/* Same geometry as src/app/icon.svg (the browser tab icon). */}
+        <rect width="32" height="32" rx="8" fill={`url(#${id})`} />
+        <circle cx="14" cy="18" r="6.5" fill="none" stroke="#071022" strokeWidth="3" />
+        <circle cx="24" cy="8" r="3" fill="#071022" />
       </svg>
       <span className="text-[1.375rem] font-bold tracking-[-0.04em] text-white">
         OTC
