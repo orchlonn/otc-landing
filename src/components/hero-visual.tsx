@@ -58,8 +58,8 @@ export function HeroVisual() {
     >
       {/* Soft color wash behind the diagram */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute top-1/2 left-1/2 size-[75%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet/15 blur-[90px]" />
-        <div className="absolute right-[2%] bottom-[8%] size-[42%] rounded-full bg-lilac/20 blur-[80px]" />
+        <div className="absolute top-1/2 left-1/2 size-[75%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-400/15 blur-[90px]" />
+        <div className="absolute right-[2%] bottom-[8%] size-[42%] rounded-full bg-brand-300/20 blur-[80px]" />
       </div>
 
       <div className="relative aspect-[560/520] w-full text-[max(9.5px,2.4cqw)]">
@@ -68,25 +68,6 @@ export function HeroVisual() {
           className="absolute inset-0 size-full overflow-visible"
           aria-hidden
         >
-          <defs>
-            <linearGradient id="hv-ring" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#7c5cff" />
-              <stop offset="1" stopColor="#c084fc" />
-            </linearGradient>
-            {/* User-space units: a bounding-box gradient vanishes on straight vertical lines. */}
-            <linearGradient
-              id="hv-line"
-              gradientUnits="userSpaceOnUse"
-              x1="0"
-              y1="100"
-              x2="0"
-              y2="470"
-            >
-              <stop offset="0" stopColor="#9d86ff" stopOpacity="0.85" />
-              <stop offset="1" stopColor="#cf8dfc" stopOpacity="0.8" />
-            </linearGradient>
-          </defs>
-
           {/* The client's own AWS account: everything runs inside it. */}
           <rect
             x="14"
@@ -105,7 +86,7 @@ export function HeroVisual() {
               id={`hv-path-${n.id}`}
               d={pathFor(n)}
               fill="none"
-              stroke="url(#hv-line)"
+              className="stroke-brand-300"
               strokeWidth="1.5"
             />
           ))}
@@ -117,7 +98,7 @@ export function HeroVisual() {
               cy={CY}
               r="74"
               fill="none"
-              stroke="url(#hv-ring)"
+              className="stroke-brand-400"
               strokeWidth="1.6"
               strokeDasharray="3 9"
               strokeLinecap="round"
@@ -132,16 +113,18 @@ export function HeroVisual() {
               />
             </circle>
 
+            {/* Light dots carry data in to the agent, dark dots carry its actions out. */}
             {NODES.map((n) => (
               <circle
                 key={n.id}
                 r="5"
-                fill={n.flow === "in" ? "#b45cf6" : "#6246ea"}
+                className={
+                  n.flow === "in"
+                    ? "fill-brand-400 drop-shadow-[0_0_5px_var(--color-brand-300)]"
+                    : "fill-brand-700 drop-shadow-[0_0_5px_var(--color-brand-400)]"
+                }
                 stroke="#ffffff"
                 strokeWidth="1.5"
-                style={{
-                  filter: `drop-shadow(0 0 5px ${n.flow === "in" ? "rgb(192 132 252 / 0.85)" : "rgb(124 92 255 / 0.85)"})`,
-                }}
               >
                 <animateMotion
                   dur={`${n.dur}s`}
@@ -178,8 +161,8 @@ export function HeroVisual() {
             <span
               className={`flex items-center gap-[0.55em] rounded-full border border-line bg-white py-[0.42em] pr-[0.95em] pl-[0.45em] text-[1em] font-medium whitespace-nowrap text-ink ${cardShadow}`}
             >
-              <span className="grid size-[1.9em] place-items-center rounded-full bg-[#f3efff]">
-                <Icon className="size-[1.05em] text-violet-ink" />
+              <span className="grid size-[1.9em] place-items-center rounded-full bg-brand-50">
+                <Icon className="size-[1.05em] text-brand-600" />
               </span>
               {label}
             </span>
@@ -188,9 +171,9 @@ export function HeroVisual() {
 
         {/* The agent */}
         <div className="absolute -translate-x-1/2 -translate-y-1/2" style={pos(CX, CY)}>
-          <div className="flex w-[9.6em] flex-col items-center rounded-[1.6em] border border-[#e2dcf5] bg-white px-[1em] pt-[1.1em] pb-[0.95em] shadow-[0_24px_60px_-20px_rgba(98,70,234,0.5)]">
-            <span className="grid size-[3.3em] place-items-center rounded-[1em] bg-gradient-to-br from-violet to-lilac">
-              <Bot className="size-[1.8em] text-night" />
+          <div className="flex w-[9.6em] flex-col items-center rounded-[1.6em] border border-brand-100 bg-white px-[1em] pt-[1.1em] pb-[0.95em] shadow-[0_24px_60px_-20px_var(--brand-shadow)]">
+            <span className="grid size-[3.3em] place-items-center rounded-[1em] bg-brand-600 shadow-[inset_0_1px_0_rgb(255_255_255/0.18)]">
+              <Bot className="size-[1.8em] text-white" />
             </span>
             <span className="mt-[0.6em] text-[1.08em] font-semibold text-ink">AI agent</span>
             <span className="mt-[0.2em] flex items-center gap-[0.4em] text-[0.88em] font-medium text-success">
@@ -229,7 +212,7 @@ export function HeroVisual() {
               Refund of $640 on order #58213
             </span>
             <span className="mt-[0.7em] flex gap-[0.5em] text-[0.85em] font-semibold">
-              <span className="rounded-full bg-amber px-[0.9em] py-[0.3em] text-night">Approve</span>
+              <span className="rounded-full bg-amber px-[0.9em] py-[0.3em] text-ink">Approve</span>
               <span className="rounded-full border border-line px-[0.9em] py-[0.3em] text-ink">
                 Review
               </span>

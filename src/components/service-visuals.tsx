@@ -25,7 +25,7 @@ export function AgentDesignVisual() {
       <div className="mb-5 flex items-center justify-between gap-3">
         <span className="flex items-center gap-2.5 text-sm font-medium text-ink">
           <span className="grid size-7 place-items-center rounded-lg border border-line bg-white">
-            <Waypoints className="size-4 text-violet-ink" />
+            <Waypoints className="size-4 text-brand-600" />
           </span>
           Agent blueprint
         </span>
@@ -35,7 +35,7 @@ export function AgentDesignVisual() {
         {steps.map((s, i) => (
           <div key={s} className="contents">
             <span
-              className={`chip ${i === 3 ? "border-[#d9ceff] bg-[#f3efff] text-violet-ink" : ""}`}
+              className={`chip ${i === 3 ? "border-brand-200 bg-brand-50 text-brand-700" : ""}`}
             >
               {s}
             </span>
@@ -68,8 +68,8 @@ export function AgentBuildVisual() {
     <div aria-hidden className={panel}>
       <div className="flex items-center justify-between gap-3">
         <span className="flex items-center gap-2.5 text-sm font-medium text-ink">
-          <span className="grid size-7 place-items-center rounded-lg bg-gradient-to-br from-violet to-lilac">
-            <Bot className="size-4 text-night" />
+          <span className="grid size-7 place-items-center rounded-lg bg-brand-600">
+            <Bot className="size-4 text-white" />
           </span>
           Invoice agent
         </span>
@@ -86,7 +86,7 @@ export function AgentBuildVisual() {
           </li>
         ))}
         <li className="flex items-center gap-2.5">
-          <Zap className="size-4 shrink-0 text-violet-ink" />
+          <Zap className="size-4 shrink-0 text-brand-600" />
           Monitoring every run in production
         </li>
       </ul>
@@ -100,13 +100,19 @@ export function EnablementVisual() {
     { label: "Team training", Icon: GraduationCap },
     { label: "Internal assistant", Icon: MessageSquareText },
   ];
-  const people = ["#7c5cff", "#c084fc", "#ffb84d", "#34d399", "#f472b6"];
+  const people = [
+    "var(--color-brand-600)",
+    "var(--color-brand-300)",
+    "var(--color-amber)",
+    "#34d399",
+    "var(--color-brand-800)",
+  ];
   return (
     <div aria-hidden className={panel}>
       <div className="flex flex-wrap gap-2">
         {items.map(({ label, Icon }) => (
           <span key={label} className="chip">
-            <Icon className="size-3.5 text-violet-ink" />
+            <Icon className="size-3.5 text-brand-600" />
             {label}
           </span>
         ))}
@@ -117,7 +123,7 @@ export function EnablementVisual() {
             <span
               key={c}
               className="size-7 rounded-full border-2 border-white"
-              style={{ background: `linear-gradient(135deg, ${c}, ${c}99)` }}
+              style={{ background: `linear-gradient(135deg, ${c}, color-mix(in oklab, ${c} 65%, white))` }}
             />
           ))}
         </div>
@@ -151,7 +157,7 @@ export function SecureAppsVisual() {
           <span className="mx-auto block h-1 w-4 rounded bg-[#d9d8e1]" />
           <span className="mt-2 block h-1.5 rounded bg-[#ecebf1]" />
           <span className="mt-1 block h-1.5 w-2/3 rounded bg-[#ecebf1]" />
-          <span className="mt-1 block h-6 rounded bg-[#ebe5ff]" />
+          <span className="mt-1 block h-6 rounded bg-brand-100" />
         </div>
       </div>
       <span className="absolute top-1/2 left-1/2 grid size-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-[#bbf0d6] bg-white shadow-[0_8px_24px_-6px_rgba(4,120,87,0.4)]">
@@ -166,7 +172,7 @@ export function CustomSoftwareVisual() {
   return (
     <div aria-hidden className="panel flex flex-1 items-center gap-3 p-4">
       <div className="w-10 shrink-0 space-y-2 border-r border-line pr-3">
-        <span className="block size-4 rounded bg-gradient-to-br from-violet to-lilac" />
+        <span className="block size-4 rounded bg-brand-600" />
         <span className="block h-1.5 rounded bg-[#d9d8e1]" />
         <span className="block h-1.5 rounded bg-[#e6e5ec]" />
         <span className="block h-1.5 rounded bg-[#e6e5ec]" />
@@ -179,14 +185,15 @@ export function CustomSoftwareVisual() {
           </span>
           <span className="flex-1 rounded-md border border-line bg-white p-2">
             <span className="block h-1.5 w-1/2 rounded bg-[#e6e5ec]" />
-            <span className="mt-1.5 block h-2.5 w-2/3 rounded bg-lilac" />
+            <span className="mt-1.5 block h-2.5 w-2/3 rounded bg-brand-400" />
           </span>
         </div>
         <div className="mt-2 flex h-14 items-end gap-1.5 rounded-md border border-line bg-white p-2">
+          {/* Light bars with the latest one picked out in the brand color. */}
           {bars.map((h, i) => (
             <span
               key={i}
-              className="flex-1 rounded-sm bg-gradient-to-t from-violet/70 to-lilac"
+              className={`flex-1 rounded-sm ${i === bars.length - 1 ? "bg-brand-600" : "bg-brand-200"}`}
               style={{ height: `${h}%` }}
             />
           ))}
@@ -214,7 +221,7 @@ export function AwsVisual() {
           {flow.map(({ label, Icon }, i) => (
             <div key={label} className="flex items-center">
               <span className="chip py-1.5">
-                <Icon className="size-3.5 text-violet-ink" />
+                <Icon className="size-3.5 text-brand-600" />
                 {label}
               </span>
               {i < flow.length - 1 && (

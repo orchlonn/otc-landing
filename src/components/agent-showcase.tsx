@@ -144,15 +144,13 @@ export function AgentShowcase() {
               onKeyDown={(e) => onKeyDown(e, i)}
               className={`group flex shrink-0 cursor-pointer items-start gap-4 rounded-2xl border bg-white p-4 text-left transition-[border-color,box-shadow] lg:p-5 ${
                 selected
-                  ? "border-[#cbbcff] shadow-[0_0_0_4px_rgba(124,92,255,0.14),0_12px_28px_-16px_rgba(98,70,234,0.45)]"
+                  ? "border-brand-300 shadow-[0_0_0_4px_var(--color-brand-100),0_12px_28px_-16px_var(--brand-shadow)]"
                   : "border-line hover:border-[#d6d4e0]"
               }`}
             >
               <span
                 className={`grid size-10 shrink-0 place-items-center rounded-xl ${
-                  selected
-                    ? "bg-gradient-to-br from-violet to-lilac text-night"
-                    : "bg-subtle text-mute"
+                  selected ? "bg-brand-600 text-white" : "bg-subtle text-mute"
                 }`}
               >
                 <s.Icon className="size-5" />
@@ -232,8 +230,8 @@ function RunCard({ scenario, onReplay }: { scenario: Scenario; onReplay: () => v
     <div ref={ref} className="card flex h-full flex-col overflow-hidden">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-4 sm:px-6">
         <div className="flex items-center gap-3">
-          <span className="grid size-10 place-items-center rounded-xl bg-gradient-to-br from-violet to-lilac">
-            <Bot className="size-5 text-night" />
+          <span className="grid size-10 place-items-center rounded-xl bg-brand-600">
+            <Bot className="size-5 text-white" />
           </span>
           <div>
             <p className="font-semibold text-ink">{scenario.process} agent</p>
@@ -252,7 +250,7 @@ function RunCard({ scenario, onReplay }: { scenario: Scenario; onReplay: () => v
         </div>
         <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#ececf2]">
           <div
-            className="h-full rounded-full bg-gradient-to-r from-violet to-lilac transition-[width] duration-700 ease-out"
+            className="h-full rounded-full bg-brand-600 transition-[width] duration-700 ease-out"
             style={{ width: `${(done / total) * 100}%` }}
           />
         </div>
@@ -326,7 +324,7 @@ function RunCard({ scenario, onReplay }: { scenario: Scenario; onReplay: () => v
 
 function StatusPill({ state }: { state: "running" | "waiting" | "done" }) {
   const styles = {
-    running: { label: "Running", cls: "border-[#d9ceff] bg-[#f3efff] text-violet-ink", dot: "bg-violet" },
+    running: { label: "Running", cls: "border-brand-200 bg-brand-50 text-brand-700", dot: "bg-brand-500" },
     waiting: { label: "Needs approval", cls: "border-[#f3dfb8] bg-[#fff6e6] text-amber-ink", dot: "bg-amber" },
     done: { label: "Completed", cls: "border-[#bbf0d6] bg-[#ecfdf5] text-success", dot: "bg-emerald" },
   }[state];
@@ -357,7 +355,7 @@ function StepIcon({
     return approval ? (
       <Hourglass aria-hidden className="mt-px size-5 shrink-0 text-amber-ink" />
     ) : (
-      <LoaderCircle aria-hidden className="mt-px size-5 shrink-0 animate-spin text-violet-ink" />
+      <LoaderCircle aria-hidden className="mt-px size-5 shrink-0 animate-spin text-brand-600" />
     );
   }
   return (

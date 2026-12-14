@@ -10,19 +10,38 @@
   --color-ink: #18161f;
   --color-mute: #57546b;
   --color-faint: #6e6b80;
-  /* Dark marks on bright brand fills (logo ring, icons in gradient tiles) */
-  --color-night: #1a1033;
 
-  /* Brand fills (logo, gradients, dots) */
-  --color-violet: #7c5cff;
-  --color-lilac: #c084fc;
+  /*
+   * Brand: one purple hue (OKLCH hue 300) from tint to shade. Every purple on
+   * the site comes from this scale, used as solid colors, never blended with
+   * other hues. 600 fills small marks (logo, agent tiles), 700 fills buttons
+   * and is purple text (7.1:1 with white), 800 is the closing panel, and
+   * 50-200 are tints for chips and icon tiles.
+   * src/app/icon.svg, apple-icon.png and favicon.ico repeat 600 as a hex.
+   */
+  --color-brand-50: #f9f6ff;
+  --color-brand-100: #f0e9ff;
+  --color-brand-200: #e4d7ff;
+  --color-brand-300: #d0b8ff;
+  --color-brand-400: #b586ff;
+  --color-brand-500: #a159fc;
+  --color-brand-600: #8c39e7;
+  --color-brand-700: #7828cb;
+  --color-brand-800: #6222a5;
+  --color-brand-900: #4e1f83;
+  --color-brand-950: #341359;
+
+  /* Status: green for done, amber for waiting on a person */
   --color-emerald: #10b981;
   --color-amber: #ffb84d;
-
   /* Darker tones that stay readable as text on white */
-  --color-violet-ink: #6246ea;
   --color-success: #047857;
   --color-amber-ink: #9a5b00;
+}
+
+:root {
+  /* Purple-tinted shadow for raised brand elements. */
+  --brand-shadow: color-mix(in oklab, var(--color-brand-700) 40%, transparent);
 }
 
 @theme inline {
@@ -44,17 +63,17 @@ body {
 }
 
 ::selection {
-  background: rgb(124 92 255 / 0.2);
+  background: var(--color-brand-200);
   color: var(--color-ink);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-violet-ink);
+  outline: 2px solid var(--color-brand-600);
   outline-offset: 3px;
   border-radius: 8px;
 }
 
-/* On solid brand panels the default violet ring would disappear. */
+/* On solid brand panels the default purple ring would disappear. */
 .on-brand :focus-visible {
   outline-color: #ffffff;
 }
@@ -79,14 +98,6 @@ body {
     letter-spacing: -0.03em;
     line-height: 1.1;
     text-wrap: balance;
-  }
-
-  /* Near-black that deepens into violet toward the bottom of large headings. */
-  .ink-gradient {
-    background: linear-gradient(180deg, #18161f 35%, #3b2c78 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
   }
 
   .card {
@@ -137,15 +148,18 @@ body {
       color 200ms;
   }
 
-  /* Deeper than the logo gradient so white button text stays readable. */
+  /* Solid brand purple; the inset line gives the top edge a little light. */
   .btn-primary {
-    background: linear-gradient(135deg, #5b3fd6, #9333ea);
+    background: var(--color-brand-700);
     color: #ffffff;
-    box-shadow: 0 10px 24px -10px rgb(98 70 234 / 0.6);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.18),
+      0 1px 2px rgb(24 22 31 / 0.12),
+      0 10px 24px -12px var(--brand-shadow);
   }
 
   .btn-primary:hover {
-    box-shadow: 0 14px 32px -10px rgb(147 51 234 / 0.55);
+    background: var(--color-brand-800);
   }
 
   .btn-ghost {
@@ -159,15 +173,15 @@ body {
     background: var(--color-subtle);
   }
 
-  /* Buttons for use on a solid violet panel. */
+  /* Buttons for use on the solid brand panel. */
   .btn-light {
     background: #ffffff;
-    color: var(--color-violet-ink);
-    box-shadow: 0 10px 24px -10px rgb(26 16 51 / 0.5);
+    color: var(--color-brand-700);
+    box-shadow: 0 10px 24px -10px rgb(24 22 31 / 0.4);
   }
 
   .btn-light:hover {
-    background: #f5f2ff;
+    background: var(--color-brand-50);
   }
 
   .btn-outline-light {
@@ -178,6 +192,18 @@ body {
 
   .btn-outline-light:hover {
     background: rgb(255 255 255 / 0.16);
+  }
+
+  /* The closing call-to-action: deep brand purple, a little lighter at the top. */
+  .brand-panel {
+    background:
+      radial-gradient(
+        ellipse 55% 60% at 50% 0%,
+        color-mix(in oklab, var(--color-brand-600) 80%, transparent),
+        transparent 70%
+      ),
+      var(--color-brand-800);
+    box-shadow: 0 30px 80px -30px var(--brand-shadow);
   }
 
   .bg-grid,
